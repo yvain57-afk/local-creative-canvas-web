@@ -1,0 +1,56 @@
+{
+  "name": "local-creative-canvas-plugin",
+  "version": "0.1.0+codex.20261003000100",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:delivery": "node --check mcp/lib/image-delivery.mjs && node --check mcp/lib/image-artifacts.mjs && node --check mcp/lib/edit-source.mjs && node --check mcp/lib/canvas-geometry.mjs && node --check mcp/lib/region-composition.mjs && node --check mcp/lib/design-workflow.mjs && node --check mcp/lib/design-workflow-tools.mjs && node --check src/runtime/deliveryPresentation.js && node --check src/design/editableLayout.js",
+    "test:workbench": "node scripts/verify-creative-workbench.mjs",
+    "check:plugin": "node ./scripts/check-plugin-metadata.mjs && node ./scripts/check-agent-plugin.mjs",
+    "check:runtime": "node --check ./scripts/setup-plugin.mjs && node --check ./src/runtime/canvasRuntime.js && node --check ./src/runtime/canvasSaveController.js && node --check ./src/prompts/externalPrompt.js && node --check ./src/prompts/promptDraft.js && node --check ./src/prompts/promptSubmission.js",
+    "check": "node --check ./mcp/server.mjs && node --check ./mcp/lib/plugin-root.mjs && node --check ./mcp/lib/widget-resource.mjs && node --check ./mcp/lib/cowart-static-widget.mjs && node --check ./mcp/lib/canvas-storage.mjs && node --check ./mcp/lib/canvas-revision-broadcaster.mjs && node --check ./mcp/lib/project-library.mjs && node --check ./mcp/lib/batch-layout.mjs && node --check ./mcp/lib/image-batch.mjs && node --check ./mcp/lib/visual-library.mjs && node --check ./src/canvasFocus.js && node --check ./src/runtime/canvasRevision.js && node --check ./src/runtime/canvasRevisionSync.js && node --check ./src/runtime/fallbackCanvasRefresh.js && node --check ./src/runtime/remoteCanvasState.js && node --check ./src/runtime/viewStateSync.js && node --check ./src/cowartClient.js && node --check ./src/visualStyleWorkflow.js && node --check ./scripts/probe-mcp.mjs && node --check ./scripts/start-mcp.mjs && node --check ./scripts/vite-build-once.mjs",
+    "test": "node --test test/*.test.mjs",
+    "dev": "vite",
+    "web": "node ./scripts/start-web.mjs",
+    "build": "node ./scripts/vite-build-once.mjs",
+    "setup": "node ./scripts/setup-plugin.mjs",
+    "build:widget": "node ./scripts/build-widget-artifact.mjs",
+    "check:widget": "node ./scripts/build-widget-artifact.mjs --check",
+    "test:browser": "node ./scripts/verify-canvas-basics.mjs",
+    "test:workflow": "node ./scripts/verify-design-workflow.mjs",
+    "test:nodes": "node ./scripts/verify-canvas-nodes.mjs",
+    "preview": "vite preview",
+    "perf:widget": "node ./scripts/measure-widget-performance.mjs",
+    "probe:mcp": "node ./scripts/probe-mcp.mjs",
+    "quality": "npm run build:widget && npm run test && npm run check:plugin && npm run check && npm run check:runtime && npm run build && npm run probe:mcp",
+    "audit:source": "node scripts/audit-source.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7.4",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@tiptap/pm": "3.27.0",
+    "@tldraw/assets": "^5.1.1",
+    "@vitejs/plugin-react": "5.2.0",
+    "fractional-indexing": "^3.2.0",
+    "html2canvas": "^1.4.1",
+    "jpeg-js": "0.4.4",
+    "lucide-react": "^1.24.0",
+    "pngjs": "7.0.0",
+    "proper-lockfile": "4.1.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tldraw": "^5.1.1",
+    "vite": "7.3.5",
+    "zod": "^4.4.3"
+  },
+  "overrides": {
+    "esbuild": "0.28.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yvain57-afk/local-creative-canvas-web.git"
+  }
+}

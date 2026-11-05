@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "local-creative-canvas-plugin",
+  "version": "0.1.0+codex.20261003000100",
+  "description": "A local-first Codex canvas for reusable product references, deterministic image batches, and visual versioning.",
+  "author": {
+    "name": "Local Creative Canvas Contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "canvas",
+    "tldraw",
+    "whiteboard",
+    "image-generation",
+    "visual-collaboration"
+  ]
+}

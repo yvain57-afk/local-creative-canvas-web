@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "local_creative_canvas_mcp": {
+      "title": "Local Creative Canvas MCP",
+      "description": "Render and persist the local-first creative canvas inside Codex.",
+      "command": "node",
+      "args": [
+        "./scripts/start-mcp.mjs"
+      ],
+      "cwd": "."
+    }
+  }
+}

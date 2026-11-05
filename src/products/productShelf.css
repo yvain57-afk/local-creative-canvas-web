@@ -1,0 +1,311 @@
+.cowart-product-shelf {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  color: var(--cowart-shell-text);
+}
+
+.cowart-product-shelf--center {
+  min-height: 320px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 28px 22px;
+}
+
+.cowart-product-shelf--center strong {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 620;
+}
+
+.cowart-product-shelf--center p,
+.cowart-product-shelf-detail--status p,
+.cowart-product-preview-error p,
+.cowart-product-preserve p {
+  margin: 8px 0 0;
+  color: var(--cowart-shell-text-muted);
+  line-height: 1.55;
+}
+
+.cowart-product-shelf--center button,
+.cowart-product-shelf-detail--status button,
+.cowart-product-preview-error button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--cowart-shell-surface-raised);
+  box-shadow: 0 0 0 1px var(--cowart-shell-ring);
+}
+
+.cowart-product-shelf-kicker,
+.cowart-product-shelf-section-header,
+.cowart-product-shelf-identity > span,
+.cowart-product-preserve > span {
+  color: var(--cowart-shell-text-faint);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cowart-product-shelf-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--cowart-shell-accent);
+  background: rgb(255 255 255 / 5%);
+  box-shadow: 0 0 0 1px var(--cowart-shell-ring);
+}
+
+.cowart-product-shelf-section {
+  padding: 15px 16px 16px;
+  border-bottom: 1px solid var(--cowart-shell-ring);
+}
+
+.cowart-product-shelf-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.cowart-product-shelf-section-header > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cowart-product-shelf-section-header button {
+  display: grid;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  color: var(--cowart-shell-text-muted);
+  background: transparent;
+}
+
+.cowart-product-shelf-list {
+  display: grid;
+  gap: 7px;
+}
+
+.cowart-product-shelf-list > button {
+  display: grid;
+  min-height: 52px;
+  grid-template-columns: 34px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 11px;
+  color: var(--cowart-shell-text-muted);
+  background: rgb(255 255 255 / 3%);
+  box-shadow: 0 0 0 1px var(--cowart-shell-ring);
+  text-align: left;
+}
+
+.cowart-product-shelf-list > button[data-selected="true"] {
+  color: var(--cowart-shell-text);
+  background: var(--cowart-shell-surface-raised);
+  box-shadow: 0 0 0 1px var(--cowart-shell-ring-strong);
+}
+
+.cowart-product-shelf-list > button > span:first-child {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--cowart-shell-canvas);
+  background: var(--cowart-shell-accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cowart-product-shelf-list > button > span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.cowart-product-shelf-list strong,
+.cowart-product-shelf-list small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cowart-product-shelf-list strong {
+  font-size: 12px;
+  font-weight: 620;
+}
+
+.cowart-product-shelf-list small {
+  color: var(--cowart-shell-text-faint);
+  font-size: 12px;
+}
+
+.cowart-product-shelf-list svg {
+  color: var(--cowart-shell-accent);
+}
+
+.cowart-product-shelf-detail {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.cowart-product-shelf-detail--status {
+  align-content: start;
+  gap: 0;
+  min-height: 160px;
+}
+
+.cowart-product-preview {
+  display: grid;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--cowart-shell-text-faint);
+  background: var(--cowart-shell-canvas);
+  box-shadow: 0 0 0 1px var(--cowart-shell-image-outline);
+}
+
+.cowart-product-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cowart-product-preview > span {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.cowart-product-preview-error {
+  margin-top: -8px;
+}
+
+.cowart-product-preview-error button {
+  margin-top: 8px;
+}
+
+.cowart-product-shelf-identity {
+  display: grid;
+  gap: 5px;
+}
+
+.cowart-product-shelf-identity strong {
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 630;
+  letter-spacing: -0.02em;
+}
+
+.cowart-product-variants {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cowart-product-variants legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--cowart-shell-text-muted);
+  font-size: 12px;
+}
+
+.cowart-product-variants > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.cowart-product-variants button {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--cowart-shell-text-muted);
+  background: rgb(255 255 255 / 4%);
+  box-shadow: 0 0 0 1px var(--cowart-shell-ring);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.cowart-product-variants button[data-selected="true"] {
+  color: var(--cowart-shell-text);
+  background: var(--cowart-shell-surface-raised);
+  box-shadow: 0 0 0 1px var(--cowart-shell-accent);
+}
+
+.cowart-product-preserve {
+  padding-top: 14px;
+  border-top: 1px solid var(--cowart-shell-ring);
+}
+
+.cowart-product-preserve ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cowart-product-preserve li {
+  max-width: 100%;
+  padding: 6px 8px;
+  border-radius: 7px;
+  color: var(--cowart-shell-text-muted);
+  background: rgb(255 255 255 / 4%);
+  box-shadow: 0 0 0 1px var(--cowart-shell-ring);
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.cowart-product-shelf-guidance {
+  padding: 26px 18px;
+}
+
+.cowart-product-shelf-guidance strong {
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.cowart-product-shelf-guidance p {
+  margin: 8px 0 0;
+  color: var(--cowart-shell-text-muted);
+  line-height: 1.55;
+}
+
+.cowart-product-detach {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--cowart-shell-text-muted);
+  background: rgb(255 255 255 / 4%);
+  box-shadow: 0 0 0 1px var(--cowart-shell-ring);
+}

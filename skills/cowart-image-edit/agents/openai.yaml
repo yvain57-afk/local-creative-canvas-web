@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cowart Image Edit"
+  short_description: "Generate revised images from annotated screenshots"
+  default_prompt: "Use $local-creative-canvas-plugin:cowart-image-edit to generate revised images from annotated canvas screenshots and place each result beside its original."

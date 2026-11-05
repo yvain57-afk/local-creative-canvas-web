@@ -1,0 +1,51 @@
+:root {
+  --cowart-shell-canvas: #141512;
+  --cowart-shell-surface: #1c1d19;
+  --cowart-shell-surface-raised: #23241f;
+  --cowart-shell-text: #f2efe7;
+  --cowart-shell-text-muted: #a7a89e;
+  --cowart-shell-text-faint: #777a70;
+  --cowart-shell-accent: #d87551;
+  --cowart-shell-ring: rgb(255 255 255 / 8%);
+  --cowart-shell-ring-strong: rgb(255 255 255 / 14%);
+  --cowart-shell-image-outline: rgb(255 255 255 / 10%);
+  --cowart-shell-shadow: 0 18px 54px rgb(0 0 0 / 32%);
+  --cowart-shell-radius: 14px;
+  --cowart-shell-font: "Avenir Next", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+html,
+body,
+#root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body { background: var(--cowart-shell-canvas); }
+.cowart-canvas .tl-theme__dark {
+  --tl-color-background: var(--cowart-shell-canvas);
+  --tl-color-panel: var(--cowart-shell-surface);
+  --tl-color-low: var(--cowart-shell-surface);
+  --tl-color-text: var(--cowart-shell-text);
+}
+
+/* Theme preference can also be changed inside tldraw; empty guidance must stay readable. */
+.cowart-canvas:has(.tl-theme__light) .cowart-shell-empty { color: #272923; }
+.cowart-canvas:has(.tl-theme__light) .cowart-shell-empty p { color: #63685d; }
+
+.cowart-shell h1,
+.cowart-shell h2,
+.cowart-shell h3,
+.cowart-shell strong {
+  text-wrap: balance;
+}
+
+.cowart-shell p {
+  text-wrap: pretty;
+}
+
+.cowart-shell [data-count],
+.cowart-shell [data-state],
+.cowart-shell-connection {
+  font-variant-numeric: tabular-nums;
+}

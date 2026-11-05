@@ -1,0 +1,40 @@
+{
+  "name": "local-creative-canvas-plugin",
+  "version": "0.1.0+codex.20261003000100",
+  "description": "A local-first Codex canvas for reusable product references, deterministic image batches, and visual versioning.",
+  "author": {
+    "name": "Local Creative Canvas Contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "canvas",
+    "tldraw",
+    "whiteboard",
+    "image-generation",
+    "visual-collaboration"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Local Creative Canvas",
+    "shortDescription": "Turn Codex image generation into a reusable local production canvas.",
+    "longDescription": "Local Creative Canvas adds reusable product references, deterministic batch layouts, annotations, and project-local visual assets to Codex while leaving model selection and generation to the Codex agent.",
+    "developerName": "Local Creative Canvas Contributors",
+    "category": "Productivity",
+    "brandColor": "#25BFEF",
+    "logo": "./assets/app-icon.png",
+    "composerIcon": "./assets/app-icon.png",
+    "capabilities": [
+      "Local infinite canvas",
+      "Reusable product references",
+      "Deterministic batch layout",
+      "Annotation-driven editing",
+      "Project-local persistence"
+    ],
+    "defaultPrompt": [
+      "\u6253\u5f00\u5f53\u524d\u9879\u76ee\u7684 Local Creative Canvas\u3002",
+      "\u4f7f\u7528\u5df2\u4fdd\u5b58\u7684\u4ea7\u54c1\u6bcd\u7248\u751f\u6210\u4e00\u7ec4\u65b0\u56fe\u5e76\u6574\u9f50\u94fa\u5230\u753b\u5e03\u3002",
+      "\u6839\u636e\u6211\u7684\u753b\u5e03\u6807\u6ce8\u4fee\u6539\u56fe\u7247\uff0c\u5e76\u4fdd\u7559\u539f\u56fe\u548c\u65b0\u7248\u672c\u3002"
+    ]
+  }
+}

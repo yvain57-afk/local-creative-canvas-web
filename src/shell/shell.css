@@ -1,0 +1,96 @@
+.cowart-shell{position:relative;color-scheme:dark;color:var(--cowart-shell-text);font-family:var(--cowart-shell-font);font-size:13px}
+.lcc-workspace{width:100%;height:100%;display:grid;grid-template-rows:var(--lcc-header-height) auto minmax(0,1fr);grid-template-columns:var(--lcc-rail-width) minmax(0,1fr);background:var(--cowart-shell-canvas);min-width:0;min-height:0;container-type:size}
+.lcc-workspace[data-panel-open=true]:not([data-task=true]){grid-template-columns:var(--lcc-rail-width) minmax(0,1fr) var(--lcc-panel-width)}
+.cowart-shell button,.cowart-shell input,.cowart-shell textarea,.cowart-shell select{font:inherit}
+.cowart-shell button{min-width:44px;min-height:44px;border:1px solid var(--cowart-shell-ring-strong);border-radius:8px;background:var(--cowart-shell-surface);color:inherit;cursor:pointer}
+.cowart-shell button:hover:not(:disabled){background:var(--cowart-shell-surface-raised)}
+.cowart-shell button:disabled{opacity:.45;cursor:default}
+.cowart-shell :is(button,summary,input,textarea,select):focus-visible{outline:2px solid var(--cowart-shell-accent);outline-offset:2px}
+.cowart-shell-status{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0 8px;min-width:0;background:var(--cowart-shell-surface);border-bottom:1px solid var(--cowart-shell-ring);z-index:2}
+.cowart-shell-status button{display:grid;place-items:center;border:0;flex-shrink:0;background:transparent}
+.cowart-shell-brand-mark{display:grid;place-items:center;width:30px;height:30px;background:var(--cowart-shell-accent);color:var(--cowart-shell-canvas);border-radius:7px;font-weight:800;font-size:11px}
+.cowart-shell-project{display:grid;min-width:0;flex:1}
+.cowart-shell-project strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.cowart-shell-project span{color:var(--cowart-shell-text-muted);font-size:10px}
+.cowart-shell-connection{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--cowart-shell-text-muted);font-size:11px;font-variant-numeric:tabular-nums}
+.cowart-shell-connection[data-state=error]{color:#ffb39b}
+.lcc-global-more{position:relative;flex-shrink:0}
+.lcc-global-more>summary{cursor:pointer;width:44px;height:44px;display:grid;place-items:center;list-style:none;font-size:20px}
+.lcc-global-more>div{position:absolute;top:100%;right:0;width:min(260px,90cqw);padding:8px;display:grid;gap:6px;background:var(--cowart-shell-surface);border:1px solid var(--cowart-shell-ring-strong);border-radius:8px;box-shadow:var(--cowart-shell-shadow)}
+.lcc-global-more p{overflow-wrap:anywhere;font-size:12px}
+.cowart-shell-rail{grid-column:1;grid-row:3;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:8px 2px;overflow-y:auto;overscroll-behavior:contain;background:var(--cowart-shell-surface);border-right:1px solid var(--cowart-shell-ring)}
+.cowart-shell .cowart-shell-rail-button{display:grid;place-items:center;gap:2px;min-width:44px;min-height:52px;padding:4px 1px;flex-shrink:0;border:0;background:transparent}
+.cowart-shell-rail-button>span{font-size:10px;line-height:1.3}
+.cowart-shell-rail-button[data-active=true]{color:var(--cowart-shell-accent);background:var(--cowart-shell-surface-raised)}
+.lcc-stage{grid-column:2;grid-row:3;position:relative;min-width:0;min-height:0}
+.lcc-stage [data-lcc-main-toolbar]{grid-column:1 / -1;grid-row:1;display:flex;justify-content:center;min-width:0;width:100%}
+.lcc-stage [data-lcc-main-toolbar] .tlui-main-toolbar{width:100%;min-width:0}
+.lcc-stage>.tl-container{position:absolute;inset:0}
+.lcc-primary-panel{grid-column:3;grid-row:3;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--cowart-shell-surface);border-left:1px solid var(--cowart-shell-ring-strong)}
+.lcc-primary-panel[hidden],.lcc-panel-slot[hidden]{display:none!important}
+.lcc-inspector-header{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:70px;padding:10px 14px;border-bottom:1px solid var(--cowart-shell-ring)}
+.lcc-inspector-header h2{font-size:17px;font-weight:600;margin:4px 0 0}
+.lcc-inspector-header small{color:var(--cowart-shell-accent);font-size:9px;letter-spacing:.1em}
+.lcc-inspector-header button{display:grid;place-items:center;flex-shrink:0}
+.lcc-panel-slot{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
+.lcc-panel-body{overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;min-width:0;padding:16px;line-height:1.7;overflow-wrap:anywhere}
+.lcc-panel-footer{flex-shrink:0;padding:12px 14px;border-top:1px solid var(--cowart-shell-ring);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lcc-panel-footer p{flex-basis:100%;margin:0;font-size:12px;color:var(--cowart-shell-text-muted);overflow-wrap:anywhere}
+.lcc-panel-footer>button{flex:1}
+.lcc-create-form{display:flex;flex-direction:column;flex:1;min-height:0}
+.lcc-create-form label{display:block;margin-bottom:12px}
+.lcc-create-form textarea{width:100%;padding:12px;background:var(--cowart-shell-canvas);color:inherit;border:1px solid var(--cowart-shell-ring-strong);border-radius:8px;resize:vertical}
+.lcc-panel-hint{margin:0;padding:12px 16px;font-size:12px;color:var(--cowart-shell-text-muted);border-bottom:1px solid var(--cowart-shell-ring)}
+.lcc-properties{overflow-y:auto;overscroll-behavior:contain;padding:14px}
+#lcc-generation-slot{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px}
+.lcc-panel-slot .cowart-ai-generation-overlay{position:static;inset:auto;pointer-events:auto}
+.lcc-panel-slot .cowart-ai-generation-panel{position:static;inset:auto!important;width:100%!important;max-width:100%;border:0;box-shadow:none;padding:0;background:transparent}
+.lcc-panel-slot .cowart-ai-generation-prompt{width:100%;min-height:160px}
+.lcc-panel-slot .cowart-ai-generation-footer{flex-wrap:wrap}
+.lcc-panel-slot .cowart-ai-generation-status{max-width:100%}
+.lcc-panel-slot .cowart-ai-generation-reference-row,.lcc-panel-slot .cowart-ai-generation-reference-strip{flex-wrap:wrap}
+.lcc-panel-slot .cowart-ai-generation-send{min-width:72px;min-height:44px}
+.lcc-panel-slot .cowart-prompt-panel{position:static;inset:auto;width:100%;border:0;border-radius:0;box-shadow:none;flex:1;min-height:0}
+.lcc-panel-slot .cowart-prompt-panel>header{display:none}
+.lcc-panel-slot .cowart-prompt-body{flex:1;padding:14px}
+.lcc-panel-slot .cowart-prompt-panel footer{padding:12px 14px}
+.lcc-panel-slot .cowart-prompt-panel fieldset{min-inline-size:0}
+.lcc-panel-slot .cowart-prompt-actions{flex-wrap:wrap}
+.lcc-panel-slot .cowart-prompt-actions>button{flex:1;font-size:12px}
+.lcc-panel-slot .cowart-product-shelf{width:100%;min-width:0;overflow-y:auto}
+.lcc-workspace-feedback{grid-column:1/-1;grid-row:2;min-width:0;max-height:min(180px,25cqh);overflow-y:auto;overscroll-behavior:contain;font-size:12px;background:var(--cowart-shell-surface);border-bottom:1px solid var(--cowart-shell-ring)}
+.lcc-workspace-feedback details{padding:6px 12px}
+.lcc-workspace-feedback summary{cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcc-workspace-feedback p{overflow-wrap:anywhere}
+.lcc-workspace-feedback[data-state=error]{color:#ffb39b}
+.cowart-shell-empty{position:absolute;top:35%;left:15%;width:70%;text-align:center;pointer-events:none}
+.cowart-shell-empty button{pointer-events:auto}
+.cowart-shell-empty h1{font-family:"Songti SC",serif;font-size:32px;font-weight:500}
+.lcc-workspace[data-task=true]{grid-template-rows:var(--lcc-header-height) auto 58px minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.lcc-workspace[data-task=true] .cowart-shell-rail{grid-column:1;grid-row:3;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:3px 4px;border-right:0;border-bottom:1px solid var(--cowart-shell-ring)}
+.lcc-workspace[data-task=true] .cowart-shell-rail-button{width:50px;min-height:48px}
+.lcc-workspace[data-task=true] .lcc-stage{grid-column:1;grid-row:4;visibility:hidden;pointer-events:none}
+.lcc-workspace[data-task=true] .lcc-primary-panel{grid-column:1;grid-row:4;border-left:0}
+.lcc-workspace[data-mode=task] .cowart-shell-project{display:none}
+.lcc-workspace[data-mode=task] .cowart-shell-connection{flex:1}
+@container (max-height:520px){.lcc-inspector-header{min-height:52px;padding:4px 12px}.lcc-inspector-header small{display:none}.lcc-panel-footer{padding:6px 10px}}
+@container (max-width:380px){.cowart-shell-status{gap:2px;padding:0 4px}.lcc-inspector-header{padding-inline:12px}}
+@media (prefers-reduced-motion:reduce){.cowart-shell *{scroll-behavior:auto}}
+.lcc-panel-slot .lc-nodes-panel,.lcc-panel-slot .lc-node-inspector{position:static;inset:auto;width:100%;max-height:none;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:0;box-shadow:none;padding:14px}
+.lcc-panel-slot .lc-nodes-panel[hidden],.lcc-panel-slot .lc-node-inspector[hidden],.lc-node-task-slot[hidden]{display:none}
+.lcc-panel-slot .lc-nodes-panel>header{display:none}
+.lc-node-navigation{display:flex;flex-shrink:0;gap:4px;padding:8px;border-bottom:1px solid var(--cowart-shell-ring)}
+.lc-node-navigation button{flex:1;font-size:12px}
+.lc-node-navigation button[aria-pressed=true]{color:var(--cowart-shell-accent)}
+.lc-node-task-slot{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
+.lcc-panel-slot .lc-workflow.lc-workflow--canvas{position:static;inset:auto;width:100%;min-width:0;border:0;border-radius:0;box-shadow:none;flex:1;min-height:0}
+.lcc-workspace:has(.lc-workflow)::before{display:none}
+.lcc-workspace:has(.lc-workflow){z-index:auto}
+.lcc-panel-slot .lc-workflow--canvas .lc-wf-preview{position:absolute;inset:0;width:auto;transform:none}
+.lcc-panel-slot .lc-nodes-help{display:block}
+.lcc-panel-slot .cowart-ai-slides-page-count-popover{position:static;margin-block:8px;min-width:0;background:var(--cowart-shell-surface-raised);color:var(--cowart-shell-text);border-color:var(--cowart-shell-ring)}
+.lcc-selected-actions{display:flex;flex-direction:column;gap:8px;padding:12px;border-bottom:1px solid var(--cowart-shell-ring)}
+.lcc-selected-actions .tlui-button{width:100%;min-height:44px;justify-content:flex-start;gap:8px;padding-inline:12px}
+.lcc-selected-actions .cowart-export-menu{width:100%}
+.lcc-selected-actions .cowart-export-popover{position:static;inset:auto;transform:none;width:100%;margin-block:8px}
+.lcc-panel-slot .cowart-ai-slides-page-count-option{color:inherit;min-height:44px;height:auto}
