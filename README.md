@@ -1,5 +1,17 @@
 # Local Creative Canvas Web
 
+[English](README.en.md) · [下载离线排版演示](https://github.com/yvain57-afk/local-creative-canvas-web/releases/download/layout-demo-v1/Canvas-Layout.html) · [反馈问题](https://github.com/yvain57-afk/local-creative-canvas-web/issues/new?template=bug.md)
+
+## 先用 11 张海报试试
+
+下载上面的网页文件，用浏览器打开。点「插入便签」，再点「完成排版」。五张暮色海报会给便签让出位置，六张晨光海报另起一行。演示只在本机画图，不需要安装、登录或密钥。完整应用的图片生成需自备密钥，可能产生费用。
+
+![两组海报自动分行，第一行有一张便签占位](examples/layout/preview.svg)
+
+[查看排版示例源码](examples/layout) · [项目来源与第三方许可](NOTICE.md)
+
+## 完整应用
+
 一个本地优先的无限画布：用一段自然语言描述系列图片，理解分期和画面顺序，逐张生成并放入画布。每位使用者配置自己的 OpenAI API Key，作品留在自己的电脑。
 
 这是当前本机网页版的源码快照，同时保留可选的 Codex 原生插件。应用当前使用 Vite 本机开发服务器，不是已经完成登录、用户隔离和公网加固的多人 SaaS。

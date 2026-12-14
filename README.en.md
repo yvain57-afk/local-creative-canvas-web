@@ -1,5 +1,17 @@
 # Local Creative Canvas Web
 
+[中文](README.md) · [Download the offline demo](https://github.com/yvain57-afk/local-creative-canvas-web/releases/download/layout-demo-v1/Canvas-Layout.html) · [Report a problem](https://github.com/yvain57-afk/local-creative-canvas-web/issues/new?template=bug.md)
+
+## Try the layout with 11 posters
+
+Open the downloaded HTML file in your browser. Choose **Insert note**, then **Finish layout**. Five sunset posters leave room for your note, and six sunrise posters start a second row. The demo draws everything locally without an account, installation or API key. Generating images in the full app requires your own key and may incur charges.
+
+![Two poster series with a reserved space for a note](examples/layout/preview.svg)
+
+[Example source](examples/layout) · [Attribution and third-party licenses](NOTICE.md)
+
+## Full application
+
 A local-first infinite canvas with semantic, grouped image queues. Bring your own OpenAI API key; keep artwork on your own machine. See [the Chinese README](README.md) and [the Mac mini Codex deployment prompt](docs/MAC_MINI_CODEX_PROMPT.md).
 
 Requires Node.js 22.12+ and npm. On macOS, Swift command-line tools support secure Keychain storage.

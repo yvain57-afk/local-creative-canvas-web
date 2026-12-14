@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>本地创作画布 · 排版体验</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f7f6ef;
+      color: #1c3a34;
+      font: 16px/1.6 system-ui;
+    }
+    main {
+      width: min(93%, 970px);
+      margin: 5vh auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    small {
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: clamp(27px, 5vw, 52px);
+      letter-spacing: -0.04em;
+      margin: 0.3em 0;
+    }
+    p {
+      margin: 0 0 24px;
+    }
+    button {
+      border: 1px solid #195646;
+      border-radius: 8px;
+      color: #195646;
+      background: transparent;
+      padding: 11px 17px;
+      font: 600 15px system-ui;
+      margin: 0 6px 8px 0;
+      cursor: pointer;
+    }
+    button:first-child {
+      background: #195646;
+      color: #fff;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    svg {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+      background:
+        radial-gradient(#c0c8bf 0.8px, transparent 1px) 0 0/16px 16px,
+        #edeee6;
+      border: 1px solid #d2d9d0;
+      margin: 16px 0;
+    }
+    footer {
+      font-size: 13px;
+      color: #51665d;
+    }
+    a {
+      color: inherit;
+    }
+  </style>
+  <main>
+    <header>
+      <small>LOCAL CREATIVE CANVAS</small
+      ><button id="lang" type="button">English</button>
+    </header>
+    <h1 id="headline">把两组旅行海报排进画布</h1>
+    <p id="intro">
+      第一组是五张暮色，第二组是六张晨光。试试中途插入一张便签，看看下一张海报如何让开它。
+    </p>
+    <div>
+      <button id="one">放入下一张</button><button id="pin">插入便签</button
+      ><button id="all">完成排版</button><button id="reset">从头开始</button>
+    </div>
+    <svg
+      viewBox="-16 -18 984 400"
+      id="board"
+      role="img"
+      aria-label="自动分行的彩色旅行海报"
+    ></svg>
+    <p id="msg" aria-live="polite"></p>
+    <footer>
+      <span id="about"
+        >使用原项目的排版算法。示例图由浏览器绘制，不连接模型、不上传文件。</span
+      >
+      <details>
+        <summary>Credits &amp; license · 来源与许可</summary>
+        <pre style="white-space: pre-wrap; overflow-wrap: anywhere">
+@@credits@@</pre
+        >
+      </details>
+    </footer>
+  </main>
+  <script>
+    /* insert layout */
+    let en = false
+    let n = 0,
+      items = [],
+      pinned = false
+    const el = (id) => document.getElementById(id)
+    function slot() {
+      return nextWebImageOrigin({
+        occupied: items,
+        index: n < 5 ? n : n - 5,
+        groupId: n < 5 ? 'a' : 'b',
+        width: 120,
+        height: 160,
+        gap: 15,
+        columns: n < 5 ? 5 : 6,
+      })
+    }
+    function draw() {
+      el('board').innerHTML = items
+        .map(({ x, y, i }) => {
+          if (i === -1)
+            return `<g transform="translate(${x},${y})"><rect width="120" height="160" rx="6" fill="#ffe399"/><text x="14" y="32" fill="#664d19">${en ? 'Cover' : '留给封面'}</text><path d="M14 55h88m-88 16h88m-88 16h50" stroke="#ad914e"/></g>`
+          const colors =
+            i < 5
+              ? ['#efb88f', '#ffedb5', '#b65e47', '#522f3e']
+              : ['#98ccc0', '#f9f4d9', '#438b86', '#174944']
+          return `<g transform="translate(${x},${y})"><rect width="120" height="160" rx="5" fill="${colors[0]}"/><circle cx="${25 + ((i * 33) % 67)}" cy="${46 + ((i * 11) % 42)}" r="21" fill="${colors[1]}"/><path d="M0 119L${25 + ((i * 13) % 58)} ${63 + ((i * 7) % 27)}L120 100V154H0Z" fill="${colors[2]}"/><path d="M0 97Q${70 + i * 4} ${164 - i * 6} 120 87V160H0Z" fill="${colors[3]}"/><text x="10" y="21" font-size="12" fill="${colors[3]}">0${i < 5 ? 1 : 2} / 0${i < 5 ? i + 1 : i - 4}</text></g>`
+        })
+        .join('')
+      el('msg').textContent = en
+        ? `${n} / 11 · ${n === 11 ? 'Both series complete' : n === 5 ? 'Next poster starts a new row' : pinned ? 'The note keeps its space' : 'Checking available space with each placement'}`
+        : `已放入 ${n} / 11 张 · ${n === 11 ? '两组海报排版完成' : n === 5 ? '下一张将另起一行' : pinned ? '便签占据的位置会保留' : '每次放入都重新检查可用位置'}`
+      el('one').disabled = el('all').disabled = n === 11
+      el('pin').disabled = pinned || n === 11 || n === 5 || n === 0
+    }
+    function add() {
+      if (n < 11)
+        items.push({
+          ...slot(),
+          groupId: n < 5 ? 'a' : 'b',
+          index: n < 5 ? n : n - 5,
+          width: 120,
+          height: 160,
+          i: n++,
+        })
+      draw()
+    }
+    el('one').onclick = add
+    el('all').onclick = () => {
+      while (n < 11) add()
+    }
+    el('pin').onclick = () => {
+      items.push({ ...slot(), width: 120, height: 160, i: -1 })
+      pinned = true
+      draw()
+    }
+    el('reset').onclick = () => {
+      n = 0
+      items = []
+      pinned = false
+      draw()
+    }
+    const translated = {
+      headline: 'Arrange two travel poster series',
+      intro:
+        'Five sunsets, six sunrises. Insert a note, then add another poster to see how the layout works around it.',
+      one: 'Add next poster',
+      pin: 'Insert note',
+      all: 'Finish layout',
+      reset: 'Start over',
+      about:
+        'Offline layout demo. The browser draws each poster locally. No image service or file uploads.',
+      lang: '中文',
+    }
+    const original = Object.fromEntries(
+      Object.keys(translated).map((k) => [k, el(k).textContent]),
+    )
+    function switchLanguage() {
+      en = !en
+      document.documentElement.lang = en ? 'en' : 'zh-CN'
+      for (const key of Object.keys(translated))
+        el(key).textContent = en ? translated[key] : original[key]
+      el('board').setAttribute(
+        'aria-label',
+        en ? 'Two rows of travel posters' : '自动分行的彩色旅行海报',
+      )
+      draw()
+    }
+    el('lang').onclick = switchLanguage
+    if (
+      typeof navigator !== 'undefined' &&
+      !navigator.language?.startsWith('zh')
+    )
+      switchLanguage()
+    add()
+    add()
+  </script>
+</html>
